@@ -1,0 +1,15 @@
+# 数据集与训练产物（不入库）
+data/skewers/images/
+data/skewers/labels/
+data/skewers/data.yaml
+data/skewers/raw/*
+!data/skewers/raw/.gitkeep
+data/skewers/annotations/*
+!data/skewers/annotations/.gitkeep
+models/*.pt
+runs/
+logs/*.log
+run/*.pid
+__pycache__/
+*.pyc
+.ruff_cache/
