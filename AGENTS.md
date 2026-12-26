@@ -2,6 +2,11 @@
 
 本仓库用于在临时采购的 GPU 云服务器上，通过 `make` 快速搭建 AI 模型测试所需环境。仓库当前为空，入口统一为 Makefile 目标。
 
+## 文档
+
+- [README.md](README.md)：项目说明、快速开始与使用约定。用户或协作者了解项目时优先阅读 README。
+- 本文件（AGENTS.md）：AI Agent 与开发者的协作规范。修改 README 或 Makefile 约定时需同步更新本文件与 README，保持两者一致。
+
 ## 约定
 
 - 所有环境安装/操作通过 `make <target>` 完成，不要直接调用底层脚本或手工安装。
