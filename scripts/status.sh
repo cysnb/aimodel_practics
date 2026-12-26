@@ -38,6 +38,11 @@ python_ver="$(env -u SHELLOPTS -u BASHOPTS bash -lc 'python -V 2>&1' || true)"
 printf 'Node.js：%s\n' "${node_ver:-未找到}"
 printf 'Python：%s\n' "${python_ver:-未找到}"
 
+show_cmd "npm config get registry"
+printf 'npm 源：%s\n' "$(env -u SHELLOPTS -u BASHOPTS bash -lc 'npm config get registry 2>/dev/null' || true)"
+show_cmd "pip config get global.index-url"
+printf 'pip 源：%s\n' "$(env -u SHELLOPTS -u BASHOPTS bash -lc 'pip config get global.index-url 2>/dev/null' || true)"
+
 case "$node_ver" in
   v"${NODE_VERSION}".*) ;;
   *) printf 'Node.js 版本不符合要求：需要 v%s.x\n' "$NODE_VERSION"; fail=1 ;;

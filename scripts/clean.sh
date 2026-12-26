@@ -29,8 +29,10 @@ if [ -f "$BASHRC" ]; then
   awk '
     /# >>> nvm >>>/ { skip=1 }
     /# >>> pyenv >>>/ { skip=1 }
+    /# >>> pyenv mirror >>>/ { skip=1 }
     skip && /# <<< nvm <<</ { skip=0; next }
     skip && /# <<< pyenv <<</ { skip=0; next }
+    skip && /# <<< pyenv mirror <<</ { skip=0; next }
     !skip
   ' "$BASHRC" > "$tmp"
   mv "$tmp" "$BASHRC"

@@ -8,6 +8,7 @@ source "$SCRIPT_DIR/common.sh"
 export PYENV_ROOT="${PYENV_ROOT:-$HOME/.pyenv}"
 PYENV_VERSION="${PYENV_VERSION:-v2.9.1}"
 PYENV_INSTALL_URL="https://github.com/pyenv/pyenv.git"
+PYTHON_BUILD_MIRROR_URL="${PYTHON_BUILD_MIRROR_URL:-https://mirrors.tuna.tsinghua.edu.cn/python}"
 APT_DEPS=(
   build-essential ca-certificates curl git
   libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev
@@ -15,7 +16,7 @@ APT_DEPS=(
   libffi-dev liblzma-dev libgdbm-dev uuid-dev
 )
 
-step_start "install-pyenv" "安装 Python 编译依赖与 git，克隆 pyenv ${PYENV_VERSION} 到 ${PYENV_ROOT}，并在 ~/.bashrc 写入加载配置"
+step_start "install-pyenv" "安装 Python 编译依赖与 git，克隆 pyenv ${PYENV_VERSION} 到 ${PYENV_ROOT}，配置国内下载源（${PYTHON_BUILD_MIRROR_URL}），并在 ~/.bashrc 写入加载配置"
 
 if [ ! -d "$PYENV_ROOT/.git" ]; then
   export DEBIAN_FRONTEND=noninteractive
@@ -59,6 +60,19 @@ eval "$(pyenv init -)"
 EOF
 else
   printf '已存在 pyenv 加载配置，跳过写入：%s\n' "$BASHRC"
+fi
+
+if ! grep -q '>>> pyenv mirror >>>' "$BASHRC"; then
+  action "向 ${BASHRC} 写入 pyenv 国内下载源配置（${PYTHON_BUILD_MIRROR_URL}）"
+  cat >> "$BASHRC" <<EOF
+
+# >>> pyenv mirror >>>
+export PYTHON_BUILD_MIRROR_URL="${PYTHON_BUILD_MIRROR_URL}"
+export PYTHON_BUILD_MIRROR_URL_SKIP_CHECKSUM=1
+# <<< pyenv mirror <<<
+EOF
+else
+  printf '已存在 pyenv 国内下载源配置，跳过写入：%s\n' "$BASHRC"
 fi
 
 step_ok

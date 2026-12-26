@@ -11,11 +11,11 @@ export NODE_VERSION PYTHON_VERSION
 help:
 	@printf '%s\n' \
 	  '可用目标：' \
-	  '  make init        依次安装 nvm、Node.js $(NODE_VERSION)、pyenv、Python $(PYTHON_VERSION)' \
+	  '  make init        依次安装 nvm、Node.js $(NODE_VERSION)（npm 淘宝源）、pyenv（国内下载源）、Python $(PYTHON_VERSION)（pip 国内源）' \
 	  '  make init-nvm    仅安装 nvm' \
-	  '  make init-node   仅安装 Node.js $(NODE_VERSION)' \
-	  '  make init-pyenv  仅安装 pyenv 与编译依赖' \
-	  '  make init-python 仅安装 Python $(PYTHON_VERSION)' \
+	  '  make init-node   仅安装 Node.js $(NODE_VERSION) 并配置 npm 淘宝源' \
+	  '  make init-pyenv  仅安装 pyenv 与编译依赖并配置国内下载源' \
+	  '  make init-python 仅安装 Python $(PYTHON_VERSION) 并配置 pip 国内源' \
 	  '  make status      检查环境状态' \
 	  '  make doctor      同 make status' \
 	  '  make clean       清理 nvm / pyenv 环境（FORCE=1 跳过确认）'
